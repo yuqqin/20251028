@@ -1,0 +1,112 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+canvas {
+  display: block;
+  margin-left: 60px; /* 為選單留空間 */
+}
+
+/* minor styling for page */
+body {
+  background: #1b2430;
+  color: #fff;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+/* center the canvas on wide screens */
+main, .sketch-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 滑出式選單樣式 */
+.slide-menu {
+  position: fixed;
+  left: -200px; /* 初始隱藏 */
+  top: 0;
+  width: 200px;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  transition: left 0.3s ease;
+  z-index: 1000;
+  padding: 20px 0;
+}
+
+.slide-menu:hover {
+  left: 0; /* 滑鼠靠近時滑出 */
+}
+
+/* 漢堡選單觸發區 */
+.menu-trigger {
+  position: absolute;
+  left: 200px;
+  top: 20px;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 0 8px 8px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+}
+
+/* 漢堡圖示的三條線 */
+.menu-trigger span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background-color: white;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* 滑鼠移過時漢堡圖示動畫效果 */
+.slide-menu:hover .menu-trigger span {
+  background-color: #FFD700;
+}
+
+.slide-menu:hover .menu-trigger span:first-child {
+  transform: translateY(1px);
+}
+
+.slide-menu:hover .menu-trigger span:last-child {
+  transform: translateY(-1px);
+}
+
+.menu-items {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+}
+
+.menu-items li {
+  padding: 15px 25px;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.menu-items li:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-left: 3px solid #FFD700;
+}
+
+.menu-items a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.menu-items li:hover a {
+  color: #FFD700;
+  transform: translateX(5px);
+}
